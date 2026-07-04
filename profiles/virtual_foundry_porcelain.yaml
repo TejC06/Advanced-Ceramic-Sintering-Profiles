@@ -1,0 +1,35 @@
+name: Virtual Foundry Porcelain - Bambu Lab X1 Carbon
+material: Porcelain Ceramic-Filled
+printer: Bambu Lab X1 Carbon
+
+print_parameters:
+  nozzle_temperature_c: 215
+  bed_temperature_c: 50
+  layer_height_mm: 0.20
+  line_width_mm: 0.42
+  volumetric_speed_limit_mm3_s: 4.0
+  infill_density_percent: 100
+  cooling:
+    fan_speed_percent: 0
+
+sintering_cycle:
+  - stage: "Binder Burnout - Initial Heating"
+    target_temperature_c: 300
+    ramp_rate_c_per_min: 1.5
+    hold_time_minutes: 120
+  - stage: "Binder Burnout - Final"
+    target_temperature_c: 500
+    ramp_rate_c_per_min: 1.0
+    hold_time_minutes: 180
+  - stage: "Sintering - Heating"
+    target_temperature_c: 1250
+    ramp_rate_c_per_min: 1.8
+    hold_time_minutes: 240
+  - stage: "Cooling - Initial (Safe)"
+    target_temperature_c: 500
+    ramp_rate_c_per_min: -1.5
+    hold_time_minutes: 0
+  - stage: "Cooling - Final (CRITICAL WARNING)"
+    target_temperature_c: 25
+    ramp_rate_c_per_min: -3.0
+    hold_time_minutes: 0
